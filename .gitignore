@@ -1,0 +1,56 @@
+# dependencies
+node_modules/
+**/node_modules/
+
+# builds
+dist/
+build/
+*.tsbuildinfo
+
+# env / secrets
+.env
+.env.*
+!.env.example
+
+# local database
+*.db
+*.db-journal
+*.sqlite
+server/prisma/*.db*
+
+# latex compile scratch
+**/.compile-tmp/
+*.aux
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# tests / playwright
+playwright-report/
+test-results/
+coverage/
+.playwright-mcp/
+# visual-verification screenshots (root-level)
+/*.png
+
+# editor / os
+.DS_Store
+*.local
+.vscode/
+.idea/
+
+# stray frontend-design skill files dropped in project root (not part of the app)
+/SKILL.md
+/LICENSE.txt
+
+# SQLite WAL/SHM sidecars (can contain live row data — never publish)
+*.db-wal
+*.db-shm
+
+# personal résumé samples / any PDFs (PII; app generates PDFs at runtime)
+*.pdf
+
+# Claude Code local config/session
+.claude/
+# internal planning/design artifacts (not part of the product)
+docs/superpowers/

@@ -1,0 +1,35 @@
+{
+  "name": "resutex",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n server,client -c blue,magenta npm:dev:server npm:dev:client",
+    "dev:server": "npm -w @resutex/server run dev",
+    "dev:client": "npm -w @resutex/client run dev",
+    "build": "npm -w @resutex/shared run build && npm -w @resutex/server run build && npm -w @resutex/client run build",
+    "start": "NODE_ENV=production SERVE_CLIENT=1 npm -w @resutex/server run start",
+    "test": "npm -w @resutex/shared run test --if-present && npm -w @resutex/server run test --if-present && npm -w @resutex/client run test --if-present",
+    "test:e2e": "playwright test",
+    "lint": "eslint .",
+    "format": "prettier --write ."
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.61.0",
+    "@types/node": "^25.9.3",
+    "concurrently": "^10.0.3",
+    "eslint": "^10.5.0",
+    "prettier": "^3.8.4",
+    "tsx": "^4.22.4",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.9"
+  }
+}

@@ -1,0 +1,104 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---- Editorial Engineering design tokens ----
+   Warm paper + ink, one sophisticated ink-blue accent.
+   Semantic colours (ok / warn / err) stay visually distinct from the accent. */
+:root {
+  --paper: oklch(97.6% 0.008 95);
+  --surface: oklch(99.2% 0.005 95);
+  --ink: oklch(24% 0.012 70);
+  --ink-soft: oklch(48% 0.012 70);
+  --line: oklch(89% 0.01 95);
+  --accent: oklch(42% 0.072 245);
+  --accent-soft: oklch(93% 0.03 245);
+  --ok: oklch(58% 0.12 150);
+  --warn: oklch(72% 0.13 75);
+  --err: oklch(56% 0.18 25);
+
+  --editor-bg: var(--paper);
+  --tok-command: oklch(40% 0.1 250);
+  --tok-comment: oklch(52% 0.02 120);
+  --tok-string: oklch(45% 0.11 150);
+  --tok-number: oklch(52% 0.13 55);
+  --tok-bracket: oklch(42% 0.02 60);
+}
+
+.dark {
+  --paper: oklch(17.5% 0.008 75);
+  --surface: oklch(21% 0.008 75);
+  --ink: oklch(92% 0.01 95);
+  --ink-soft: oklch(70% 0.012 95);
+  --line: oklch(30% 0.01 80);
+  --accent: oklch(72% 0.09 245);
+  --accent-soft: oklch(32% 0.05 245);
+  --ok: oklch(70% 0.13 150);
+  --warn: oklch(78% 0.13 75);
+  --err: oklch(67% 0.17 25);
+
+  --editor-bg: oklch(23% 0.008 75);
+  --tok-command: oklch(80% 0.11 250);
+  --tok-comment: oklch(60% 0.02 120);
+  --tok-string: oklch(78% 0.13 150);
+  --tok-number: oklch(80% 0.12 55);
+  --tok-bracket: oklch(72% 0.02 70);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Public Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+  body {
+    background-color: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  ::selection {
+    background: var(--accent-soft);
+  }
+}
+
+/* Staggered entrance for the landing page. */
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.animate-fade-up {
+  animation: fade-up 0.7s cubic-bezier(0.22, 0.7, 0.2, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
